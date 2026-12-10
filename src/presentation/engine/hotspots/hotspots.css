@@ -1,0 +1,69 @@
+/* Sizes are in image pixels: the camera scales them together with the image. */
+.hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 24px;
+}
+
+.hotspot[hidden] {
+  display: none;
+}
+
+.hotspot__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 238, 200, 0.85);
+  background: radial-gradient(circle, rgba(255, 230, 170, 0.35) 0%, rgba(255, 230, 170, 0) 70%);
+  box-shadow: 0 0 40px 8px rgba(255, 215, 140, 0.55);
+  opacity: 0.45;
+  animation: hotspot-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hotspot.is-active .hotspot__glow {
+  opacity: 1;
+}
+
+.hotspot.is-seen .hotspot__glow {
+  opacity: 0;
+  animation: none;
+}
+
+.hotspot__label {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 95px);
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: rgba(26, 20, 16, 0.75);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hotspot.is-active .hotspot__label {
+  opacity: 1;
+}
+
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}

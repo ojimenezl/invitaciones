@@ -1,0 +1,54 @@
+.gift-account {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 1px solid rgba(200, 169, 106, 0.45);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.gift-account p {
+  margin: 0.15rem 0 !important;
+}
+
+.gift-account__bank {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep) !important;
+}
+
+.gift-account__holder {
+  font-weight: 600;
+}
+
+.gift-account__number {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.gift-account__alias {
+  font-size: 0.85rem;
+}
+
+.gift-account__copy {
+  margin-top: 0.7rem;
+  padding: 0.55rem 1.3rem;
+  border: 1px solid var(--color-gold-deep);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.gift-account__copy.is-copied {
+  background: var(--color-gold-deep);
+  color: #fff;
+}

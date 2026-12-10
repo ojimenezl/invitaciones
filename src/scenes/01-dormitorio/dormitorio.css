@@ -1,0 +1,91 @@
+/* Calendar inset — framed block on the shared carta card */
+.calendar-page {
+  width: 168px;
+  margin: 0 auto 1.25rem;
+  padding: 0.85rem 0.75rem 0.9rem;
+  border-radius: 18px 14px 20px 12px;
+  background-color: #f4ebe0;
+  background-image:
+    radial-gradient(ellipse 95% 60% at 18% 0%, rgba(200, 169, 106, 0.2), transparent 58%),
+    radial-gradient(ellipse 90% 55% at 88% 100%, rgba(196, 165, 116, 0.16), transparent 55%),
+    linear-gradient(180deg, #fffdf8 0%, #f4ebe0 100%),
+    var(--texture-carta);
+  background-blend-mode: soft-light, soft-light, normal, multiply;
+  background-size: auto, auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  border: 1px solid rgba(156, 124, 60, 0.35);
+  box-shadow: var(--shadow-paper);
+}
+
+.calendar-page__month {
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(156, 124, 60, 0.35);
+  color: var(--color-gold-deep);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.calendar-page__day {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 4.4rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+.calendar-page__heart {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--color-gold-deep);
+  opacity: 0.9;
+}
+
+.calendar-page__weekday {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.calendar-card__countdown-title {
+  margin: 1.15rem 0 0.5rem !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Dress / wardrobe — same card chrome; media is a framed inset like the calendar */
+.dress-card__frame {
+  width: min(100%, 220px);
+  margin: 0 auto 1.15rem;
+  padding: 0.55rem 0.55rem 0.7rem;
+  border-radius: 18px 14px 20px 12px;
+  background-color: #f4ebe0;
+  background-image:
+    radial-gradient(ellipse 95% 60% at 18% 0%, rgba(200, 169, 106, 0.2), transparent 58%),
+    radial-gradient(ellipse 90% 55% at 88% 100%, rgba(196, 165, 116, 0.16), transparent 55%),
+    linear-gradient(180deg, #fffdf8 0%, #f4ebe0 100%),
+    var(--texture-carta);
+  background-blend-mode: soft-light, soft-light, normal, multiply;
+  background-size: auto, auto, auto, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  border: 1px solid rgba(156, 124, 60, 0.35);
+  box-shadow: var(--shadow-paper);
+}
+
+.dress-card__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 10px 8px 12px 8px;
+  border: 1px solid rgba(156, 124, 60, 0.25);
+}

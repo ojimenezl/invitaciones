@@ -1,0 +1,16 @@
+.calendar-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.calendar-buttons__link {
+  padding: 0.7rem 0.4rem;
+  border: 1px solid var(--color-gold-deep);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.78rem;
+  text-align: center;
+  text-decoration: none;
+}

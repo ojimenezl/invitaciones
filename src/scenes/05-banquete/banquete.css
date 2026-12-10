@@ -1,0 +1,11 @@
+.place-card__name {
+  display: inline-block;
+  margin: 0 0 1.2rem !important;
+  padding: 0.6rem 1.8rem;
+  border: 1px solid var(--color-gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--color-ink) !important;
+  box-shadow: 0 6px 18px rgba(59, 47, 38, 0.12);
+}

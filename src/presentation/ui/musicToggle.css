@@ -1,0 +1,103 @@
+.music-toggle {
+  position: absolute;
+  top: max(0.85rem, env(safe-area-inset-top));
+  left: max(0.85rem, env(safe-area-inset-left));
+  z-index: 850;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--color-cream);
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+/* Tour: compact speaker icon */
+.music-toggle[data-variant='icon'] {
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1px solid rgba(196, 165, 116, 0.45);
+  border-radius: 50%;
+  background: rgba(28, 34, 26, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.music-toggle[data-variant='icon'] svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+
+.music-toggle[data-variant='icon'][data-muted='true'] {
+  border-color: rgba(246, 239, 227, 0.35);
+  color: rgba(246, 239, 227, 0.7);
+}
+
+/* Summary: vinyl */
+.music-toggle[data-variant='vinyl'] {
+  width: 3.35rem;
+  height: 3.35rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.music-toggle__disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 50% 50%, #2a2a2a 0 18%, #111 19% 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.35);
+  animation: vinyl-spin 8s linear infinite;
+}
+
+.music-toggle[data-variant='vinyl'][data-muted='true'] .music-toggle__disc {
+  animation-play-state: paused;
+  filter: grayscale(0.35) brightness(0.85);
+}
+
+.music-toggle__grooves {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 2px,
+      rgba(255, 255, 255, 0.04) 2px 3px
+    );
+  pointer-events: none;
+}
+
+.music-toggle__label {
+  position: absolute;
+  inset: 32%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d7c4a0, #9a7d4a 55%, #7a6238);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.music-toggle__note {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--color-night);
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

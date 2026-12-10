@@ -1,0 +1,106 @@
+.disco-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.disco-lights__spot {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.32;
+}
+
+.disco-lights__spot--pink {
+  background: radial-gradient(circle, #ff3fa4 0%, transparent 65%);
+  animation: disco-sweep-a 6s ease-in-out infinite alternate;
+}
+
+.disco-lights__spot--cyan {
+  background: radial-gradient(circle, #2fd8ff 0%, transparent 65%);
+  animation: disco-sweep-b 7.5s ease-in-out infinite alternate;
+}
+
+.disco-lights__spot--gold {
+  background: radial-gradient(circle, #ffc53d 0%, transparent 65%);
+  animation: disco-sweep-c 5.5s ease-in-out infinite alternate;
+}
+
+.disco-lights__spot--violet {
+  background: radial-gradient(circle, #9b5cff 0%, transparent 65%);
+  animation: disco-sweep-d 8s ease-in-out infinite alternate;
+}
+
+.disco-lights__sparkles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220vmax;
+  height: 220vmax;
+  margin: -110vmax 0 0 -110vmax;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 240, 200, 0.7) 0 1.5px, transparent 2.5px);
+  background-size:
+    90px 90px,
+    140px 140px;
+  background-position:
+    0 0,
+    45px 70px;
+  opacity: 0.5;
+  animation: disco-spin 18s linear infinite;
+}
+
+@keyframes disco-sweep-a {
+  from {
+    transform: translate(-40vmax, -30vmax);
+  }
+  to {
+    transform: translate(30vmax, 20vmax);
+  }
+}
+
+@keyframes disco-sweep-b {
+  from {
+    transform: translate(40vmax, -20vmax);
+  }
+  to {
+    transform: translate(-30vmax, 40vmax);
+  }
+}
+
+@keyframes disco-sweep-c {
+  from {
+    transform: translate(0, 50vmax);
+  }
+  to {
+    transform: translate(10vmax, -30vmax);
+  }
+}
+
+@keyframes disco-sweep-d {
+  from {
+    transform: translate(-20vmax, 30vmax);
+  }
+  to {
+    transform: translate(50vmax, -40vmax);
+  }
+}
+
+@keyframes disco-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disco-lights__spot,
+  .disco-lights__sparkles {
+    animation: none;
+  }
+}

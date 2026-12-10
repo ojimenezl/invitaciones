@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="Arial, sans-serif">
+  <rect width="800" height="500" fill="#efe3d1"/>
+  <rect x="120" y="40" width="560" height="440" rx="10" fill="#5e4532"/>
+  <rect x="140" y="60" width="520" height="400" fill="#3b2a1e"/>
+  <rect x="60" y="40" width="70" height="440" rx="6" fill="#8a6a4f" transform="skewY(-8) translate(0 20)"/>
+  <rect x="670" y="40" width="70" height="440" rx="6" fill="#8a6a4f" transform="skewY(8) translate(0 -90)"/>
+  <rect x="150" y="100" width="500" height="8" rx="4" fill="#c9b18a"/>
+  <g>
+    <path d="M200 108 L180 140 L180 330 L260 330 L260 140 Z" fill="#2f3e46"/>
+    <path d="M290 108 L270 140 L270 360 L350 360 L350 140 Z" fill="#84a98c"/>
+    <path d="M380 108 L360 140 L350 400 L450 400 L440 140 Z" fill="#b08968"/>
+    <path d="M480 108 L460 140 L460 340 L540 340 L540 140 Z" fill="#cad2c5"/>
+    <path d="M570 108 L550 140 L550 320 L630 320 L630 140 Z" fill="#2f3e46"/>
+  </g>
+  <rect x="150" y="420" width="500" height="30" fill="#2a1d14"/>
+  <text x="400" y="485" font-size="22" text-anchor="middle" fill="#5e4532">IMAGEN DE PRUEBA - ARMARIO ABIERTO</text>
+</svg>

@@ -1,0 +1,162 @@
+.scene--rsvp {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(200, 169, 106, 0.2), transparent 55%),
+    linear-gradient(180deg, #2a2119, var(--color-ink));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rsvp {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.rsvp__panel {
+  width: min(100%, 420px);
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.rsvp__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.rsvp__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.rsvp__title--small {
+  font-size: 1.7rem;
+}
+
+.rsvp__lead,
+.rsvp__previous {
+  margin: 0 0 1.2rem;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+}
+
+.rsvp__choices {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rsvp__choice,
+.rsvp__submit {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  letter-spacing: 0.04em;
+}
+
+.rsvp__choice--yes {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.rsvp__choice:not(.rsvp__choice--yes) {
+  background: transparent;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.rsvp__summary {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+}
+
+.rsvp__link {
+  display: block;
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.rsvp__form {
+  text-align: left;
+}
+
+.rsvp__companions:not([hidden]) {
+  margin-bottom: 0.2rem;
+}
+
+.rsvp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.rsvp__field input,
+.rsvp__field select,
+.rsvp__field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d9cbb5;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.rsvp__field textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.rsvp__trap {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.rsvp__error {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f8e1e1;
+  color: #8a1f1f;
+  font-size: 0.85rem;
+}
+
+.rsvp__submit {
+  margin-top: 0.4rem;
+}
+
+.rsvp__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

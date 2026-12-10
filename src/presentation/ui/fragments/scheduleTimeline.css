@@ -1,0 +1,60 @@
+.schedule {
+  position: relative;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.schedule::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 4.15rem;
+  width: 1px;
+  background: rgba(200, 169, 106, 0.6);
+}
+
+.schedule__item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+  padding: 0.55rem 0;
+}
+
+.schedule__item::before {
+  content: '';
+  position: absolute;
+  left: 3.95rem;
+  top: 1.05rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.schedule__time {
+  width: 3.2rem;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+.schedule__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.schedule__description {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}

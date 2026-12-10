@@ -1,0 +1,58 @@
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  padding: 0.95rem 0.75rem;
+  border-radius: 18px 14px 20px 12px;
+  background-color: #f4ebe0;
+  background-image:
+    radial-gradient(ellipse 95% 60% at 18% 0%, rgba(200, 169, 106, 0.2), transparent 58%),
+    radial-gradient(ellipse 90% 55% at 88% 100%, rgba(196, 165, 116, 0.16), transparent 55%),
+    linear-gradient(180deg, #fffdf8 0%, #f4ebe0 100%),
+    var(--texture-carta);
+  background-blend-mode: soft-light, soft-light, normal, multiply;
+  background-size: auto, auto, auto, 260px 260px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  border: 1px solid rgba(156, 124, 60, 0.35);
+  box-shadow: var(--shadow-paper);
+  color: var(--color-ink);
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.15rem;
+  border-right: 1px solid rgba(154, 125, 74, 0.2);
+}
+
+.countdown__unit:last-child {
+  border-right: 0;
+}
+
+.countdown__value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-sage-deep);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.countdown__label {
+  margin-top: 0.3rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  opacity: 0.85;
+}
+
+.countdown--done {
+  display: block;
+  padding: 1rem;
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  text-align: center;
+  color: var(--color-sage-deep);
+}

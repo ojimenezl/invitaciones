@@ -1,0 +1,75 @@
+.hint-toast {
+  position: absolute;
+  left: 50%;
+  bottom: max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+  z-index: 50;
+  max-width: calc(100% - 3rem);
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: rgba(26, 20, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--color-cream);
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.direction-arrow {
+  position: absolute;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 238, 200, 0.6);
+  border-radius: 50%;
+  background: rgba(26, 20, 16, 0.55);
+  color: var(--color-cream);
+  font-size: 2rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  animation: arrow-nudge 1.4s ease-in-out infinite;
+}
+
+.direction-arrow[hidden] {
+  display: none;
+}
+
+.direction-arrow[data-direction='left'] {
+  left: 1rem;
+  top: 50%;
+  margin-top: -26px;
+  --nudge: translateX(-6px);
+}
+
+.direction-arrow[data-direction='right'] {
+  right: 1rem;
+  top: 50%;
+  margin-top: -26px;
+  --nudge: translateX(6px);
+}
+
+.direction-arrow[data-direction='up'] {
+  top: 1.5rem;
+  left: 50%;
+  margin-left: -26px;
+  --nudge: translateY(-6px);
+}
+
+.direction-arrow[data-direction='down'] {
+  bottom: 1.5rem;
+  left: 50%;
+  margin-left: -26px;
+  --nudge: translateY(6px);
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: var(--nudge);
+  }
+}

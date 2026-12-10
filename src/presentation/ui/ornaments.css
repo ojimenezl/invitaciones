@@ -1,0 +1,61 @@
+.ornament-rings,
+.details-banner__rings {
+  width: 2.6rem;
+  height: 1.45rem;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.ornament-floral {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--color-sage);
+  pointer-events: none;
+}
+
+.ornament-bow {
+  width: 2.8rem;
+  height: 1.4rem;
+  color: var(--color-sage-deep);
+}
+
+.details-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent, rgba(125, 139, 111, 0.92), transparent),
+    linear-gradient(180deg, var(--color-sage) 0%, var(--color-sage-deep) 100%);
+  color: #f7f2e8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.details-banner__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem 0.55rem;
+  margin: 0;
+  text-align: center;
+}
+
+.details-banner__script {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.details-banner__serif {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}

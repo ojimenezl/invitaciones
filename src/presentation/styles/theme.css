@@ -1,0 +1,33 @@
+:root {
+  /* Fine-art wedding palette — sage / cream / gold */
+  --color-ink: #2a3328;
+  --color-ink-soft: #4a5546;
+  --color-cream: #f4efe6;
+  --color-paper: #f3ebe0;
+  --color-paper-deep: #e4d8c6;
+  --color-paper-warm: #faf6ef;
+  --color-sage: #7d8b6f;
+  --color-sage-deep: #5c6b52;
+  --color-gold: #c4a574;
+  --color-gold-deep: #9a7d4a;
+  --color-night: #1c221a;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Segoe Script', cursive;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+
+  --radius-card: 18px;
+
+  /* Calendar-card lift: soft drop + gold/white inset */
+  --shadow-paper:
+    0 12px 28px rgba(59, 47, 38, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 7px rgba(200, 169, 106, 0.06);
+  --shadow-card: var(--shadow-paper);
+
+  /* Real cardstock photo — shared by every invitation panel */
+  --texture-carta: url('../../assets/textures/carta-papel.jpg');
+  --texture-paper: var(--texture-carta);
+  --texture-paper-fine: var(--texture-carta);
+  --texture-paper-fiber: var(--texture-carta);
+}
