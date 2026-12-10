@@ -38,33 +38,14 @@ export class Card {
 
     host.appendChild(this.overlay);
     this.cleanup = onMount?.(body);
-    const cardEl = this.overlay.querySelector('.card');
-    const enter = Card.enterFor(className);
-    gsap.from(cardEl, { ...enter, opacity: 0, duration: 0.65, ease: enter.ease ?? 'power3.out' });
+    gsap.from(this.overlay.querySelector('.card'), {
+      y: 30,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power3.out',
+    });
 
     this.closed = new Promise((resolve) => action.addEventListener('click', () => resolve(), { once: true }));
-  }
-
-  /** Distinct entrance per card type — not the same fade-up every time. */
-  private static enterFor(className?: string): gsap.TweenVars {
-    switch (className) {
-      case 'card--calendar':
-        return { y: -28, scale: 0.92, ease: 'back.out(1.4)' };
-      case 'card--dress-code':
-        return { x: 40, rotate: 2, ease: 'power3.out' };
-      case 'card--program':
-        return { y: 40, rotateX: 18, transformOrigin: '50% 0%', transformPerspective: 700, ease: 'power2.out' };
-      case 'card--menu':
-        return { scale: 0.85, y: 20, ease: 'back.out(1.6)' };
-      case 'card--place':
-        return { x: -36, rotate: -2, ease: 'power3.out' };
-      case 'card--gifts':
-        return { y: 36, rotate: -3, transformOrigin: '50% 100%', ease: 'power3.out' };
-      case 'card--schedule':
-        return { scaleY: 0.7, y: 24, transformOrigin: '50% 0%', ease: 'expo.out' };
-      default:
-        return { y: 30, ease: 'power3.out' };
-    }
   }
 
   static open(host: HTMLElement, options: CardOptions): Card {

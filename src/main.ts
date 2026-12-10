@@ -91,7 +91,11 @@ async function boot(): Promise<void> {
   }).start(progress.hasCompletedExperience() ? 'resumen' : flow.first);
 }
 
-/** Drive download links work in a tab, but browsers block them inside audio elements; proxy via /exec. */
+/**
+ * Music priority: Google Sheet always wins.
+ * Local wavs are only used when that Sheet cell is empty.
+ * Drive links are proxied through /exec so <audio> can play them.
+ */
 function resolveMusicTrack(endpoint: string, remote: string | undefined, fallback: string): string {
   const url = remote?.trim();
   if (!url) return fallback;
@@ -122,24 +126,15 @@ async function resolveWeddingEndpoint(slug: string): Promise<string> {
 }
 
 async function loadInvitationData(sheetsEndpoint: string): Promise<InvitationData> {
-  const localFallback = (): InvitationData => ({
-    ...invitationConfig,
-    rsvp: { ...invitationConfig.rsvp, endpoint: sheetsEndpoint },
-  });
-
   try {
-    // Don't freeze the phone if Google Apps Script is slow / unreachable on Wi‑Fi.
-    const SHEET_TIMEOUT_MS = 4500;
-    const data = await Promise.race([
-      new GoogleSheetsContentSource(sheetsEndpoint).load(),
-      new Promise<never>((_, reject) => {
-        window.setTimeout(() => reject(new Error('Sheet timeout')), SHEET_TIMEOUT_MS);
-      }),
-    ]);
-    return data;
+    // Wait for the Sheet (owns texts + music URLs). Local wavs must not beat Sheet media.
+    return await new GoogleSheetsContentSource(sheetsEndpoint).load();
   } catch (error) {
     console.warn('No se pudo leer el Sheet de la boda; usando datos locales de respaldo.', error);
-    return localFallback();
+    return {
+      ...invitationConfig,
+      rsvp: { ...invitationConfig.rsvp, endpoint: sheetsEndpoint },
+    };
   }
 }
 

@@ -201,13 +201,11 @@ export class ExplorableRuntime {
     }
 
     this.hooks.onHotspotOpen?.(id);
-    await this.context.flash.cover();
     if (this.destroyed) return;
+    // No white flash around cards — it blinks badly (esp. disco ball). Card fade-in is enough.
     const card = Card.open(this.root, this.hooks.createCard(id));
-    await this.context.flash.reveal();
     await card.closed;
 
-    await this.context.flash.cover();
     card.remove();
     if (this.destroyed) return;
     this.checklist.markSeen(id);
@@ -221,7 +219,6 @@ export class ExplorableRuntime {
     if (this.checklist.isComplete && this.config.exit) this.hotspots.show(this.config.exit.id);
 
     await this.camera.lookAt(center, { zoom, duration: 0 });
-    await this.context.flash.reveal();
 
     if (this.destroyed) return;
     this.busy = false;

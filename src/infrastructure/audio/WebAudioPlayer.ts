@@ -187,6 +187,7 @@ export class WebAudioPlayer implements AudioPlayer {
   private playBuffer(url: string, { loop = false, volume = 1, fadeInMs = 0 }: PlayOptions): SoundHandle {
     const context = this.ensureContext();
     if (!context) return SILENT;
+    void context.resume();
 
     const gain = context.createGain();
     let currentVolume = volume;
@@ -197,7 +198,9 @@ export class WebAudioPlayer implements AudioPlayer {
     let stopped = false;
 
     this.loadBuffer(context, url)
-      .then((buffer) => {
+      .then(async (buffer) => {
+        if (stopped) return;
+        if (context.state === 'suspended') await context.resume();
         if (stopped) return;
         source = context.createBufferSource();
         source.buffer = buffer;

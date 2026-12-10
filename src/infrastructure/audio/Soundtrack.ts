@@ -1,9 +1,9 @@
 import type { AudioPlayer, MusicPhase, SoundHandle, SoundtrackBed } from '@domain/ports/AudioPlayer';
 
 const PHASE_VOLUME: Record<MusicPhase, number> = {
-  casa: 0.22,
-  banquete: 0.2,
-  pista: 0.48,
+  casa: 0.38,
+  banquete: 0.34,
+  pista: 0.52,
 };
 
 /** One editable track per experience phase; mute keeps the phase but silences output. */

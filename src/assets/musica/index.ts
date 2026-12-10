@@ -1,13 +1,11 @@
 /**
- * Canciones de fondo por fase — cámbialas aquí para cada boda.
+ * Canciones locales de respaldo — solo suenan si el Sheet no trae URL.
+ * Si el Sheet tiene "URL música casa/banquete/pista", esa gana siempre.
  *
- * Archivos en esta carpeta:
- * - 01-casa.wav      → desde el sello hasta salir del dormitorio
+ * Archivos en esta carpeta (fallback):
+ * - 01-casa.wav      → sello / dormitorio / iglesia (si no hay URL en Sheet)
  * - 02-banquete.wav  → banquete / brindis / regalos
  * - 03-pista.wav     → pista de baile
- *
- * Sustituye los .wav/.mp3 manteniendo el mismo nombre de archivo
- * (o cambia la extensión y actualiza estos imports).
  */
 
 export { default as musicaCasa } from './01-casa.wav';
