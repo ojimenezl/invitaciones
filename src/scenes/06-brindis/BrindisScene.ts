@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { brindisCopas } from '@assets/efectos-de-sonido';
 import { pareja01, pareja02, pareja03 } from '@assets/pareja';
 import { brindisImagen as toastImage } from '@assets/escenas';
-import type { SoundHandle } from '@domain/ports/AudioPlayer';
+import type { SoundHandle, SoundtrackBed } from '@domain/ports/AudioPlayer';
 import type { Scene, SceneContext } from '@presentation/engine/Scene';
 import { PanoramaCamera } from '@presentation/engine/camera/PanoramaCamera';
 import { BUBBLES, ParticleField } from '@presentation/engine/particles/ParticleField';
@@ -18,11 +18,13 @@ export class BrindisScene implements Scene {
   private camera: PanoramaCamera | null = null;
   private bubbles: ParticleField | null = null;
   private sound: SoundHandle | null = null;
+  private soundtrack: SoundtrackBed | null = null;
   private panel: HTMLElement | null = null;
   private busy = false;
 
   mount(root: HTMLElement, context: SceneContext): void {
     root.classList.add('moment');
+    this.soundtrack = context.services.soundtrack;
     const viewport = document.createElement('div');
     viewport.className = 'camera-viewport';
     root.appendChild(viewport);
@@ -33,6 +35,8 @@ export class BrindisScene implements Scene {
 
     void camera.ready().then(() => {
       if (this.camera !== camera) return;
+      // Track 2 (Sheet “música banquete”) only for the toast moment.
+      context.services.soundtrack.play('banquete');
       this.bubbles = new ParticleField(root, BUBBLES);
       this.sound = context.services.audio.play(brindisCopas, { volume: 0.8 });
       void camera.lookAt({ x: 0.5, y: 0.42 }, { zoom: 1.2, duration: 4, ease: 'sine.inOut' });
@@ -43,10 +47,12 @@ export class BrindisScene implements Scene {
   unmount(): void {
     this.bubbles?.destroy();
     this.sound?.stop(500);
+    this.soundtrack?.stop(700);
     this.panel?.remove();
     this.camera?.destroy();
     this.bubbles = null;
     this.sound = null;
+    this.soundtrack = null;
     this.panel = null;
     this.camera = null;
   }

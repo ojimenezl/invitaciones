@@ -33,7 +33,7 @@ export class MusicToggle {
   }
 
   private render(muted: boolean): void {
-    this.button.setAttribute('aria-label', muted ? 'Activar música' : 'Silenciar música');
+    this.button.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar todo');
     this.button.dataset.muted = muted ? 'true' : 'false';
     this.button.dataset.variant = this.variant;
 

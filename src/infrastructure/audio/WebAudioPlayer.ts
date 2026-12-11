@@ -15,31 +15,50 @@ interface SheetsFilePayload {
 /**
  * Local SFX → WebAudio buffers.
  * Remote / Sheet music → one HTMLAudioElement unlocked on the seal tap.
- * Preloaded blob URLs are played synchronously inside the user gesture.
+ * `setMuted` silences music beds and every SFX at once.
  */
 export class WebAudioPlayer implements AudioPlayer {
   private context: AudioContext | null = null;
+  private master: GainNode | null = null;
   private readonly buffers = new Map<string, Promise<AudioBuffer>>();
   private readonly playablePromises = new Map<string, Promise<string>>();
   /** Sync cache so play() can start inside the click handler (not in a microtask). */
   private readonly readyPlayables = new Map<string, string>();
   private bed: HTMLAudioElement | null = null;
   private bedSession = 0;
+  private bedIntendedVolume = 1;
+  private mutedState = false;
+
+  get muted(): boolean {
+    return this.mutedState;
+  }
+
+  setMuted(muted: boolean): void {
+    this.mutedState = muted;
+    if (this.master) {
+      const ctx = this.context;
+      if (ctx) {
+        const now = ctx.currentTime;
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setValueAtTime(muted ? 0 : 1, now);
+      } else {
+        this.master.gain.value = muted ? 0 : 1;
+      }
+    }
+    if (this.bed) {
+      this.bed.volume = muted ? 0 : clamp(this.bedIntendedVolume);
+    }
+  }
 
   unlock(): void {
-    if (!this.context) {
-      const AudioContextClass =
-        window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioContextClass) return;
-      this.context = new AudioContextClass();
-    }
-    void this.context.resume();
+    const context = this.ensureContext();
+    if (!context) return;
+    void context.resume();
 
     // Unlock WebAudio only — do NOT touch the music bed src here.
-    // Soundtrack.play() sets the real track in the same gesture.
-    const silence = this.context.createBufferSource();
-    silence.buffer = this.context.createBuffer(1, 1, 22050);
-    silence.connect(this.context.destination);
+    const silence = context.createBufferSource();
+    silence.buffer = context.createBuffer(1, 1, 22050);
+    silence.connect(this.master ?? context.destination);
     silence.start(0);
   }
 
@@ -60,11 +79,14 @@ export class WebAudioPlayer implements AudioPlayer {
   }
 
   private ensureContext(): AudioContext | null {
-    if (this.context) return this.context;
+    if (this.context && this.master) return this.context;
     const AudioContextClass =
       window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return null;
     this.context = new AudioContextClass();
+    this.master = this.context.createGain();
+    this.master.gain.value = this.mutedState ? 0 : 1;
+    this.master.connect(this.context.destination);
     return this.context;
   }
 
@@ -99,15 +121,17 @@ export class WebAudioPlayer implements AudioPlayer {
     const bed = this.ensureBed();
     const session = ++this.bedSession;
     let currentVolume = volume;
+    this.bedIntendedVolume = volume;
     let stopped = false;
     let fadeTimer = 0;
 
     const stillMine = (): boolean => !stopped && session === this.bedSession;
+    const audible = (value: number): number => (this.mutedState ? 0 : clamp(value));
 
     const startPlayback = (playable: string): void => {
       if (!stillMine()) return;
       bed.loop = loop;
-      bed.volume = fadeInMs > 0 ? 0 : clamp(volume);
+      bed.volume = fadeInMs > 0 ? 0 : audible(volume);
 
       if (absoluteUrl(bed.src) !== absoluteUrl(playable)) {
         bed.src = playable;
@@ -123,7 +147,7 @@ export class WebAudioPlayer implements AudioPlayer {
         start.catch((error) => console.warn(`No se pudo reproducir el sonido remoto ${url}`, error));
       }
 
-      if (fadeInMs > 0) {
+      if (fadeInMs > 0 && !this.mutedState) {
         const steps = 12;
         const stepMs = fadeInMs / steps;
         let step = 0;
@@ -134,15 +158,18 @@ export class WebAudioPlayer implements AudioPlayer {
             return;
           }
           step += 1;
-          bed.volume = clamp(currentVolume * (step / steps));
+          this.bedIntendedVolume = currentVolume * (step / steps);
+          bed.volume = audible(this.bedIntendedVolume);
           if (step >= steps) window.clearInterval(fadeTimer);
         }, stepMs);
+      } else if (fadeInMs > 0 && this.mutedState) {
+        this.bedIntendedVolume = currentVolume;
+        bed.volume = 0;
       }
     };
 
     const ready = this.readyPlayables.get(url);
     if (ready) {
-      // Critical: same call stack as the seal click → browser allows audio.
       startPlayback(ready);
     } else {
       void this.resolvePlayable(url)
@@ -153,14 +180,15 @@ export class WebAudioPlayer implements AudioPlayer {
     return {
       setVolume: (next) => {
         currentVolume = next;
-        if (stillMine()) bed.volume = clamp(next);
+        this.bedIntendedVolume = next;
+        if (stillMine()) bed.volume = audible(next);
       },
       stop: (fadeOutMs = 0) => {
         if (stopped) return;
         stopped = true;
         window.clearInterval(fadeTimer);
         if (session !== this.bedSession) return;
-        if (fadeOutMs <= 0) {
+        if (fadeOutMs <= 0 || this.mutedState) {
           bed.pause();
           return;
         }
@@ -186,13 +214,13 @@ export class WebAudioPlayer implements AudioPlayer {
 
   private playBuffer(url: string, { loop = false, volume = 1, fadeInMs = 0 }: PlayOptions): SoundHandle {
     const context = this.ensureContext();
-    if (!context) return SILENT;
+    if (!context || !this.master) return SILENT;
     void context.resume();
 
     const gain = context.createGain();
     let currentVolume = volume;
     gain.gain.value = fadeInMs > 0 ? 0 : volume;
-    gain.connect(context.destination);
+    gain.connect(this.master);
 
     let source: AudioBufferSourceNode | null = null;
     let stopped = false;

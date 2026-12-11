@@ -42,7 +42,8 @@ export class DormitorioScene extends ExplorableScene {
   }
 
   protected onExit({ services }: SceneContext): void {
-    // Keep the bed playing through iglesia/ceremonia until banquete swaps the track.
+    // Track 1 ends when the guest leaves the house.
+    services.soundtrack.stop(800);
     services.audio.play(casaCerrarPuerta, { volume: 0.75 });
   }
 

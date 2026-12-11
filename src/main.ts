@@ -21,11 +21,12 @@ import { GoogleSheetsContentSource } from '@infrastructure/sheets/GoogleSheetsCo
 import { GoogleSheetsWeddingRegistry } from '@infrastructure/sheets/GoogleSheetsWeddingRegistry';
 import { LocalStorageProgressRepository } from '@infrastructure/storage/LocalStorageProgressRepository';
 import { readGuestName } from '@infrastructure/url/readGuestName';
-import { readInvitationSlug } from '@infrastructure/url/readInvitationSlug';
+import { isMobileBodaPath, readInvitationSlug } from '@infrastructure/url/readInvitationSlug';
 import { extractDriveFileId, sheetsMediaFileUrl } from '@infrastructure/url/driveFileId';
 import { InvitationBoot } from '@presentation/boot/InvitationBoot';
 import { SceneDirector } from '@presentation/engine/SceneDirector';
 import { mountHome } from '@presentation/home/HomePage';
+import { mountMobileBoda } from '@presentation/mobile-preview/MobileBodaPage';
 import { escapeHtml } from '@presentation/ui/html';
 import { createScenes } from '@scenes/index';
 
@@ -42,6 +43,11 @@ boot().catch((error) => {
 });
 
 async function boot(): Promise<void> {
+  if (isMobileBodaPath()) {
+    mountMobileBoda(stage);
+    return;
+  }
+
   const slug = readInvitationSlug();
   if (!slug) {
     mountHome(stage);

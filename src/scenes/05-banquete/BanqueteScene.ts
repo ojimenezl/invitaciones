@@ -15,7 +15,7 @@ export class BanqueteScene extends ExplorableScene {
   private ambient: SoundHandle | null = null;
 
   protected async onEnter(_root: HTMLElement, { services }: SceneContext): Promise<void> {
-    services.soundtrack.play('banquete');
+    // Banquet ambient only — the “banquete” Sheet track plays during the toast.
     this.ambient = services.audio.play(banqueteGenteRiendo, {
       loop: true,
       volume: 0.28,

@@ -7,8 +7,7 @@ import { Flash } from './transitions/Flash';
 type BaseContext = Omit<SceneContext, 'next' | 'goTo' | 'flash'>;
 
 const NO_SKIP = new Set(['resumen', 'rsvp', 'brindis']);
-/** No mute control on the toast moment (photos + cheer). */
-const NO_MUSIC_TOGGLE = new Set(['brindis']);
+
 
 /** Mounts scenes in the order defined by the flow and joins them with flash transitions. */
 export class SceneDirector {
@@ -75,9 +74,8 @@ export class SceneDirector {
       goTo: (target) => void this.goTo(target),
     });
     this.skip.setVisible(!NO_SKIP.has(id));
-    if (NO_MUSIC_TOGGLE.has(id)) {
-      this.musicToggle.setVisible(false);
-    } else if (id === 'resumen') {
+    // Mute stays available on brindis too (skip-to-resumen does not).
+    if (id === 'resumen') {
       this.musicToggle.setVisible(true, 'vinyl');
     } else {
       this.musicToggle.setVisible(true, 'icon');

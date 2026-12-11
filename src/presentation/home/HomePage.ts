@@ -18,14 +18,14 @@ interface ShowcaseItem {
 const SHOWCASE: ShowcaseItem[] = [
   { label: 'Cumpleaños', image: previewCumpleanos, soon: true },
   { label: 'Bautizo', image: previewBautizo, soon: true },
-  { label: 'Boda', image: previewBoda, href: '/ana-luis' },
+  { label: 'Boda', image: previewBoda, href: '/mobile-boda' },
   { label: 'Baby shower', image: previewBabyShower, soon: true },
   { label: 'Quinceaños', image: previewQuinceanos, soon: true },
 ];
 
 /** Marketing home for the invitations studio at `/`. */
 export function mountHome(host: HTMLElement): void {
-  document.title = 'ADEL · Invitaciones digitales';
+  document.title = 'CIOMA · Invitaciones digitales';
 
   const startIndex = SHOWCASE.findIndex((item) => Boolean(item.href));
   let active = startIndex >= 0 ? startIndex : 0;
@@ -36,13 +36,13 @@ export function mountHome(host: HTMLElement): void {
 
       <section class="home__hero">
         <div class="home__copy">
-          <h1 class="home__brand">ADEL<span>Invitaciones digitales</span></h1>
+          <h1 class="home__brand">CIOMA<span>Invitaciones digitales</span></h1>
           <p class="home__lead">Experiencias que se abren en el móvil y se recuerdan.</p>
           <p class="home__support">
             Diseñamos invitaciones interactivas para bodas y celebraciones: historia, detalles y confirmación en un solo enlace.
           </p>
           <div class="home__cta">
-            <a class="home__button home__button--primary" href="/ana-luis">Ver ejemplo de boda</a>
+            <a class="home__button home__button--primary" href="/mobile-boda">Ver en el móvil</a>
             <a class="home__button home__button--ghost" href="#ejemplos">Ver vitrina</a>
           </div>
         </div>

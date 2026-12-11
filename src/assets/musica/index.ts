@@ -1,10 +1,10 @@
 /**
  * Canciones locales de respaldo — solo suenan si el Sheet no trae URL.
- * Si el Sheet tiene "URL música casa/banquete/pista", esa gana siempre.
+ * Si el Sheet tiene URL, esa gana siempre.
  *
- * Archivos en esta carpeta (fallback):
- * - 01-casa.wav      → sello / dormitorio / iglesia (si no hay URL en Sheet)
- * - 02-banquete.wav  → banquete / brindis / regalos
+ * Fases:
+ * - 01-casa.wav      → sello hasta salir del dormitorio
+ * - 02-banquete.wav  → solo durante el brindis
  * - 03-pista.wav     → pista de baile
  */
 

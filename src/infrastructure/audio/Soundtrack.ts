@@ -6,10 +6,9 @@ const PHASE_VOLUME: Record<MusicPhase, number> = {
   pista: 0.52,
 };
 
-/** One editable track per experience phase; mute keeps the phase but silences output. */
+/** One editable track per experience phase; mute silences music + every SFX. */
 export class Soundtrack implements SoundtrackBed {
   private handle: SoundHandle | null = null;
-  private phase: MusicPhase | null = null;
   private mutedState = false;
 
   constructor(
@@ -42,10 +41,9 @@ export class Soundtrack implements SoundtrackBed {
   play(phase: MusicPhase): void {
     // Always (re)start the bed so a seal tap after resumen / stop never no-ops.
     this.handle?.stop(0);
-    this.phase = phase;
     this.handle = this.audio.play(this.tracks[phase], {
       loop: true,
-      volume: this.mutedState ? 0 : PHASE_VOLUME[phase],
+      volume: PHASE_VOLUME[phase],
       fadeInMs: 700,
     });
   }
@@ -53,17 +51,11 @@ export class Soundtrack implements SoundtrackBed {
   stop(fadeOutMs = 900): void {
     this.handle?.stop(fadeOutMs);
     this.handle = null;
-    this.phase = null;
   }
 
   toggleMute(): boolean {
     this.mutedState = !this.mutedState;
-    this.applyVolume();
+    this.audio.setMuted(this.mutedState);
     return this.mutedState;
-  }
-
-  private applyVolume(): void {
-    if (!this.handle || !this.phase) return;
-    this.handle.setVolume(this.mutedState ? 0 : PHASE_VOLUME[this.phase]);
   }
 }
